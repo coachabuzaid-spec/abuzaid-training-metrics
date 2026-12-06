@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.0
+First scoped stable Node.js API release. No functional changes from qualified alpha.3. Stable arithmetic API for training-log aggregation and Epley estimates within the documented repetition range. Estimated 1RM is not measured strength or advice to attempt a maximum; volume load is not mechanical work or physiological stimulus. No independent scientific validation.
+
 ## 0.1.0-alpha.3
 
 
