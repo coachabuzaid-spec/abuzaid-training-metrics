@@ -8,3 +8,14 @@ This repository is an early open-source preview by Coach Abuzaid Open Source Lab
 
 ## License and attribution
 Source code is licensed under Apache-2.0; see LICENSE and NOTICE. The Coach Abuzaid name and branding are not licensed for implying endorsement. Project website: https://coachabuzaid.uk.
+
+## Alpha.3 changes
+Adds TypeScript declarations and regression coverage for empty, sparse and overflowing training logs. Metrics remain descriptive arithmetic, not a measure of physiological adaptation or a prescription.
+
+### Installation (after publication)
+`npm install abuzaid-training-metrics@0.1.0-alpha.3`
+
+```js
+import { summarizeWorkingSets } from 'abuzaid-training-metrics';
+console.log(summarizeWorkingSets([{exercise:'Example',kind:'working',loadKg:20,repetitions:10}]));
+```

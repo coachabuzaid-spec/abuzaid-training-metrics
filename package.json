@@ -1,9 +1,13 @@
 {
   "name": "abuzaid-training-metrics",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
   "private": true,
   "type": "module",
-  "exports": "./src/index.mjs",
+  "exports": {
+    "types": "./src/index.d.mts",
+    "import": "./src/index.mjs",
+    "default": "./src/index.mjs"
+  },
   "scripts": {
     "test": "node --test"
   },
@@ -18,5 +22,10 @@
   "homepage": "https://github.com/coachabuzaid-spec/abuzaid-training-metrics#readme",
   "bugs": {
     "url": "https://github.com/coachabuzaid-spec/abuzaid-training-metrics/issues"
-  }
+  },
+  "types": "./src/index.d.mts",
+  "files": [
+    "src",
+    "NOTICE"
+  ]
 }
