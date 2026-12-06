@@ -1,0 +1,4 @@
+# TrainingMetrics — Coach Abuzaid Open Source Labs
+Private alpha. Transparent arithmetic for training logs. Volume load is external load multiplied by repetitions; it is not a universal measure of stimulus, fatigue, or mechanical work. For unilateral exercises, record the load and reps consistently; this module does not infer per-side or bodyweight conventions. Warm-up sets can be excluded by explicitly marking kind. The e1RM estimate is an Epley heuristic, not a measured maximum; estimates can be unreliable and are not a recommendation to attempt a maximum. RPE and RIR are subjective; this project does not prescribe loads.
+
+Node 20+, no dependencies. Run `npm test`. All loads must be supplied in kilograms. No real athlete data in tests. Scientific and owner review required before release.
