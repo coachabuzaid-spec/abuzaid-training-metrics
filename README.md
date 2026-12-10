@@ -32,3 +32,5 @@ Registry publication is separate.
 import { summarizeWorkingSets } from 'abuzaid-training-metrics';
 console.log(summarizeWorkingSets([{exercise:'Example',kind:'working',loadKg:20,repetitions:10}]));
 ```
+
+## 1.1.0-beta.1: status-aware session summary. Explicit planned/completed/skipped/pending IDs, completed working-set volume, mean recorded working RPE and coverage. Missing RPE or an empty denominator returns null, not an invented zero. Warmups count as completed when explicitly logged but do not enter working volume. No bodyweight load inference or readiness score.

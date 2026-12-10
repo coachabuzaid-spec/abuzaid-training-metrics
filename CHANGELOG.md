@@ -11,3 +11,5 @@ Adds TypeScript declarations and regression coverage for empty, sparse and overf
 
 ## 0.1.0-alpha.2
 Initial public experimental release.
+
+## 1.1.0-beta.1 - Additive API and regression coverage; stable release preserved.

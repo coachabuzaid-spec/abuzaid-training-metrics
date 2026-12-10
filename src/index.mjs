@@ -9,3 +9,19 @@ export function summarizeWorkingSets(sets){
  for(const row of [result,e]){row.workingSets++;row.repetitions+=s.repetitions;row.volumeLoadKgReps+=v;if(!Number.isFinite(row.volumeLoadKgReps)||!Number.isSafeInteger(row.repetitions))throw new RangeError('overflow');}
  }return result;
 }
+
+// Status-aware summary; no inferred completion, intensity or load for missing logs.
+export function summarizeSession(sets){
+ if(!Array.isArray(sets)||sets.length>10000)throw new TypeError('bounded array required');
+ const seen=new Set(),done=[];let completed=0,skipped=0,pending=0;
+ for(const s of sets){
+  if(!s||typeof s.id!=='string'||!s.id.trim()||s.id.length>128||seen.has(s.id)||!['completed','skipped','pending'].includes(s.status))throw new TypeError('invalid or duplicate set');
+  seen.add(s.id);
+  if(s.status==='completed'){completed++;done.push(s);}
+  else if(s.status==='skipped')skipped++;
+  else pending++;
+ }
+ const totals=summarizeWorkingSets(done);
+ const rated=done.filter(s=>s.kind==='working'&&s.rpe!==undefined);
+ return {planned:sets.length,completed,skipped,pending,completionRate:sets.length?completed/sets.length:null,...totals,meanWorkingRpe:rated.length?rated.reduce((a,s)=>a+s.rpe,0)/rated.length:null,rpeCoverage:{rated:rated.length,working:totals.workingSets}};
+}
